@@ -2,6 +2,7 @@
 
 **Course:** COT 4900 — Facial Recognition for HCI  
 **Term:** Fall 2017  
+**Updated:** November 2026 — modernized to **.NET 11** and **Emgu.CV 5.1** so the Windows app builds with current tools  
 **School:** Florida Atlantic University (FAU)  
 **Author:** John Hernandez  
 **Repository:** [bluefate/cot4900-facial-recognition-hci-eyetracker](https://github.com/bluefate/cot4900-facial-recognition-hci-eyetracker)
@@ -60,6 +61,8 @@ Stills from original **Eye Tracker Form** session recordings.
 ## Current Windows stack
 
 The desktop eye tracker is the maintained build target. It targets **.NET 11** (`net11.0-windows`) and runs on Windows only.
+
+> **2026 update:** The original 2017 code no longer built with current tooling. In November 2026 it was updated to .NET 11 and Emgu.CV 5.1, its build errors were fixed, and iris detection was restored, so anyone with the .NET 11 SDK can clone, build and run it.
 
 - **WinForms** UI (`EyeTrackerForm`) + webcam via Emgu.CV `VideoCapture`
 - **Emgu.CV 5.1** (OpenCV .NET wrapper) + Haar cascade XML files in `src/EyeTracker/`
