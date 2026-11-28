@@ -57,27 +57,15 @@ namespace EyeTrackerOnWindows
 			int minRadius,
 			int maxRadius)
 		{
-			using (var circles = new VectorOfVec3f())
-			{
-				CvInvoke.HoughCircles(
-					image,
-					circles,
-					HoughTypes.Gradient,
-					resolution,
-					minDistance,
-					cannyThreshold,
-					accumulatorThreshold,
-					minRadius,
-					maxRadius);
-
-				var result = new CircleF[circles.Size];
-				for (int i = 0; i < circles.Size; i++)
-				{
-					var v = circles[i];
-					result[i] = new CircleF(new PointF(v.X, v.Y), v.Z);
-				}
-				return result;
-			}
+			return CvInvoke.HoughCircles(
+				image,
+				HoughModes.Gradient,
+				resolution,
+				minDistance,
+				cannyThreshold,
+				accumulatorThreshold,
+				minRadius,
+				maxRadius);
 		}
 	}
 }

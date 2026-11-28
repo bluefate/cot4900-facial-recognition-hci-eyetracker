@@ -26,6 +26,13 @@ Live video overlays make the pipeline visible for demos and capture sessions:
 
 Session recordings and stills under `Captures/` document how the tracker behaved during Fall 2017 labs.
 
+## Paper
+
+**Eye Tracking with OpenCV: Eye Detection and Gaze Estimation** — John Hernandez
+
+- Blog post: [blog.bluefatelabs.com](https://blog.bluefatelabs.com/post/eye-tracking-with-opencv-from-eye-detection-to-gaze-estimation)
+- PDF (local copy): [`docs/eye-tracking-john-hernandez.pdf`](docs/eye-tracking-john-hernandez.pdf)
+
 ## Historical screenshots (Fall 2017)
 
 Stills from original **Eye Tracker Form** session recordings.
