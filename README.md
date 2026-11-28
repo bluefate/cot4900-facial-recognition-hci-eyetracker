@@ -106,3 +106,4 @@ dotnet run
 
 - Emgu.CV / OpenCV on Windows may be under LGPL; see `src/EyeTracker/License-LGPL.txt`.
 - OpenCvSharp (macOS build) is under the Apache 2.0 license; OpenCV itself is under the Apache 2.0 license.
+- The Haar cascade files in `src/HaarCascades/` come from OpenCV's `data/haarcascades` and are under the Intel License Agreement (Copyright © 2000, Intel Corporation). `haarcascade_frontalface_default.xml` and `haarcascade_frontalface_alt.xml` were created by Rainer Lienhart; `haarcascade_eye.xml` and `haarcascade_eye_tree_eyeglasses.xml` by Shameem Hameed. The license text is kept in each file's header.
