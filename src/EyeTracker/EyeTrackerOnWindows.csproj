@@ -18,18 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="haarcascade_eye.xml">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="haarcascade_eye_tree_eyeglasses.xml">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="haarcascade_frontalface_alt.xml">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="haarcascade_frontalface_default.xml">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    <None Include="../Shared/HaarCascades/haarcascade_*.xml" LinkBase="." CopyToOutputDirectory="PreserveNewest" />
     <None Update="License-LGPL.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

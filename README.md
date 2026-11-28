@@ -52,6 +52,7 @@ Stills from original **Eye Tracker Form** session recordings.
 |------|-------------|
 | `EyeTracker.sln` | Full solution (projects under `src/`) |
 | `src/EyeTracker/` | Primary WinForms eye tracker (`EyeTrackerOnWindows`) |
+| `src/Shared/HaarCascades/` | Haar cascade XML files used by both the Windows and macOS apps |
 | `src/EyeTrackerOnMac/` | macOS eye tracker (`EyeTrackerOnMac`), console app with an OpenCV window |
 | `Captures/` | Session videos, logs, and stills |
 | `submitted/orginal export submited/` | Original multipart `EyeTrackerTests.7z` submission archive |
@@ -63,7 +64,7 @@ The desktop eye tracker is the maintained build target. It targets **.NET 11** (
 > **2026 update:** The original 2017 code no longer built with current tooling. In November 2026 it was updated to .NET 11 and Emgu.CV 5.1, its build errors were fixed, and iris detection was restored, so anyone with the .NET 11 SDK can clone, build and run it.
 
 - **WinForms** UI (`EyeTrackerForm`) + webcam via Emgu.CV `VideoCapture`
-- **Emgu.CV 5.1** (OpenCV .NET wrapper) + Haar cascade XML files in `src/EyeTracker/`
+- **Emgu.CV 5.1** (OpenCV .NET wrapper) + Haar cascade XML files in `src/Shared/HaarCascades/`
 - Detection pipeline in `Classes/` (`DetectFace`, `ItemsDetected`, `Circle`)
 
 The 2017 Android prototypes (`MobileEyeTracker`, `EyeTrackWithGoogleVision` and the `OpenCV.Binding` library they used) were removed in 2026. They only reached face detection, and Xamarin, which they were built with, is no longer supported. They remain in the git history before this change.
