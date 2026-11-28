@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="../EyeTracker/haarcascade_*.xml" LinkBase="." CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../HaarCascades/haarcascade_*.xml" LinkBase="." CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
