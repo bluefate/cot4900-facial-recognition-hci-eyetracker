@@ -2,7 +2,7 @@
 
 **Course:** COT 4900 — Facial Recognition for HCI  
 **Term:** Fall 2017  
-**Updated:** November 2026 — modernized to **.NET 11** and **Emgu.CV 5.1** so the Windows app builds with current tools  
+**Updated:** November 2026 — modernized to **.NET 11** and **Emgu.CV 5.1** so the Windows app builds with current tools, and a **macOS** version added  
 **School:** Florida Atlantic University (FAU)  
 **Author:** John Hernandez  
 **Repository:** [bluefate/cot4900-facial-recognition-hci-eyetracker](https://github.com/bluefate/cot4900-facial-recognition-hci-eyetracker)
@@ -52,6 +52,7 @@ Stills from original **Eye Tracker Form** session recordings.
 |------|-------------|
 | `EyeTracker.sln` | Full solution (projects under `src/`) |
 | `src/EyeTracker/` | Primary WinForms eye tracker (`EyeTrackerOnWindows`) |
+| `src/EyeTrackerOnMac/` | macOS eye tracker (`EyeTrackerOnMac`), console app with an OpenCV window |
 | `Captures/` | Session videos, logs, and stills |
 | `submitted/orginal export submited/` | Original multipart `EyeTrackerTests.7z` submission archive |
 
@@ -79,6 +80,28 @@ dotnet run --project src/EyeTracker/EyeTrackerOnWindows.csproj
 
 Or open `EyeTracker.sln` in Visual Studio 2026 (or any version with .NET 11 support) and run `EyeTrackerOnWindows` with a webcam.
 
+## macOS eye tracker
+
+Added in November 2026, `src/EyeTrackerOnMac` runs the same face → eye → iris pipeline, with the same Haar cascades and red/blue/green overlays, on **Apple Silicon** Macs.
+
+- **.NET 11** console app (`net11.0`); frames are shown in an OpenCV window instead of WinForms
+- **OpenCvSharp 4.14** with `OpenCvSharp4.runtime.osx.arm64`, because Emgu.CV's only macOS runtime has no `CascadeClassifier`
+- Webcam capture via AVFoundation
+
+### Build and run (macOS)
+
+Install the .NET 11 SDK (for example `brew install --cask dotnet-sdk`), then:
+
+```bash
+cd src/EyeTrackerOnMac
+dotnet run
+```
+
+- The first run asks for camera access for your terminal. If it was denied, allow it in **System Settings → Privacy & Security → Camera**.
+- The app opens camera **1** by default, which is the built-in camera when an iPhone (Continuity Camera) or OBS Virtual Camera is also connected. Pass another index to choose a different camera, for example `dotnet run -- 0`.
+- Press **Esc** or **Q** in the video window to quit.
+
 ## Third-party / licenses
 
 - Emgu.CV / OpenCV on Windows may be under LGPL; see `src/EyeTracker/License-LGPL.txt`.
+- OpenCvSharp (macOS build) is under the Apache 2.0 license; OpenCV itself is under the Apache 2.0 license.
