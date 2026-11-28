@@ -23,7 +23,8 @@ namespace EyeTrackerOnWindows
 
 			try
 			{
-				_capture = new VideoCapture();
+				// DirectShow: the default Media Foundation backend can hang forever on open with some webcams.
+				_capture = new VideoCapture(0, VideoCapture.API.DShow);
 				_faces = new ItemsDetected("haarcascade_frontalface_default.xml");
 				_eyes = new ItemsDetected("haarcascade_eye.xml");
 				_irises = new ItemsDetected();

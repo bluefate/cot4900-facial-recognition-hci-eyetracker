@@ -68,7 +68,7 @@ The desktop eye tracker is the maintained build target. It targets **.NET 11** (
 - **Emgu.CV 5.1** (OpenCV .NET wrapper) + Haar cascade XML files in `src/EyeTracker/`
 - Detection pipeline in `Classes/` (`DetectFace`, `ItemsDetected`, `Circle`)
 
-Mobile / Google Vision / OpenCV.Binding remain as **historical** Android coursework; they are not part of the .NET 11 modernization.
+Mobile / Google Vision / OpenCV.Binding remain as **historical** Android coursework; they are not part of the .NET 11 modernization. They are Xamarin.Android projects, which Microsoft stopped supporting in May 2024 and current Visual Studio can't open, so they are kept as source archives only and are no longer in `EyeTracker.sln`.
 
 ## Build (Windows eye tracker)
 
@@ -80,7 +80,7 @@ dotnet build src/EyeTracker/EyeTrackerOnWindows.csproj -c Release
 dotnet run --project src/EyeTracker/EyeTrackerOnWindows.csproj
 ```
 
-Or open `EyeTracker.sln` in Visual Studio, set `EyeTrackerOnWindows` as startup, and run with a webcam. Mobile projects still need the Android / Xamarin workload if you rebuild those archives.
+Or open `EyeTracker.sln` in Visual Studio 2026 (or any version with .NET 11 support) and run `EyeTrackerOnWindows` with a webcam.
 
 ## Third-party / licenses
 
