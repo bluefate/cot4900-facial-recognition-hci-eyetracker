@@ -2,6 +2,7 @@
 
 **Course:** COT 4900 — Facial Recognition for HCI  
 **Term:** Fall 2017  
+**Updated:** November 2026 — modernized to **.NET 11** and **Emgu.CV 5.1** so the Windows app builds with current tools  
 **School:** Florida Atlantic University (FAU)  
 **Author:** John Hernandez  
 **Repository:** [bluefate/cot4900-facial-recognition-hci-eyetracker](https://github.com/bluefate/cot4900-facial-recognition-hci-eyetracker)
@@ -51,49 +52,33 @@ Stills from original **Eye Tracker Form** session recordings.
 |------|-------------|
 | `EyeTracker.sln` | Full solution (projects under `src/`) |
 | `src/EyeTracker/` | Primary WinForms eye tracker (`EyeTrackerOnWindows`) |
-| `src/MobileEyeTracker/` | Xamarin / OpenCV Android eye tracker (archived stack) |
-| `src/EyeTrackWithGoogleVision/` | Android Google Vision face tracker (archived stack) |
-| `src/OpenCV.Binding/` | **Third-party** OpenCV Android binding (see `THIRD_PARTY.md`) |
 | `Captures/` | Session videos, logs, and stills |
 | `submitted/orginal export submited/` | Original multipart `EyeTrackerTests.7z` submission archive |
 
 ## Current Windows stack
 
-The desktop eye tracker is the maintained build target. One SDK-style project multi-targets:
+The desktop eye tracker is the maintained build target. It targets **.NET 11** (`net11.0-windows`) and runs on Windows only.
 
-| Target | TFM | Notes |
-|--------|-----|--------|
-| .NET Framework **4.8.1** (latest Framework line) | `net481` | Classic WinForms / VS Framework tooling |
-| .NET **8** | `net8.0-windows` | LTS modern runtime |
-| .NET **9** | `net9.0-windows` | Current modern runtime |
-
-Shared pieces:
+> **2026 update:** The original 2017 code no longer built with current tooling. In November 2026 it was updated to .NET 11 and Emgu.CV 5.1, its build errors were fixed, and iris detection was restored, so anyone with the .NET 11 SDK can clone, build and run it.
 
 - **WinForms** UI (`EyeTrackerForm`) + webcam via Emgu.CV `VideoCapture`
-- **Emgu.CV 4.9** (OpenCV .NET wrapper) + Haar cascade XML files in `src/EyeTracker/`
+- **Emgu.CV 5.1** (OpenCV .NET wrapper) + Haar cascade XML files in `src/EyeTracker/`
 - Detection pipeline in `Classes/` (`DetectFace`, `ItemsDetected`, `Circle`)
 
-Mobile / Google Vision / OpenCV.Binding remain as **historical** Android coursework; they are not part of the net8/net9 modernization.
+The 2017 Android prototypes (`MobileEyeTracker`, `EyeTrackWithGoogleVision` and the `OpenCV.Binding` library they used) were removed in 2026. They only reached face detection, and Xamarin, which they were built with, is no longer supported. They remain in the git history before this change.
 
 ## Build (Windows eye tracker)
 
-On Windows, install the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) (builds net8 and net9). For the Framework target, also install the [.NET Framework 4.8.1 Developer Pack](https://dotnet.microsoft.com/download/dotnet-framework/net481).
+On Windows, install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
 
 ```bash
 dotnet restore src/EyeTracker/EyeTrackerOnWindows.csproj
 dotnet build src/EyeTracker/EyeTrackerOnWindows.csproj -c Release
-
-# Single targets
-dotnet build src/EyeTracker/EyeTrackerOnWindows.csproj -f net481 -c Release
-dotnet build src/EyeTracker/EyeTrackerOnWindows.csproj -f net8.0-windows -c Release
-dotnet build src/EyeTracker/EyeTrackerOnWindows.csproj -f net9.0-windows -c Release
-
-dotnet run --project src/EyeTracker/EyeTrackerOnWindows.csproj -f net9.0-windows
+dotnet run --project src/EyeTracker/EyeTrackerOnWindows.csproj
 ```
 
-Or open `EyeTracker.sln` in Visual Studio, set `EyeTrackerOnWindows` as startup, and run with a webcam. Mobile projects still need the Android / Xamarin workload if you rebuild those archives.
+Or open `EyeTracker.sln` in Visual Studio 2026 (or any version with .NET 11 support) and run `EyeTrackerOnWindows` with a webcam.
 
 ## Third-party / licenses
 
-- `src/OpenCV.Binding/` — vendor OpenCV binding used by `MobileEyeTracker` only; not authored coursework. Details: [`src/OpenCV.Binding/THIRD_PARTY.md`](src/OpenCV.Binding/THIRD_PARTY.md).
 - Emgu.CV / OpenCV on Windows may be under LGPL; see `src/EyeTracker/License-LGPL.txt`.

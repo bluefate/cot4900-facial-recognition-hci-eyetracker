@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFrameworks>net481;net8.0-windows;net9.0-windows</TargetFrameworks>
+    <TargetFramework>net11.0-windows</TargetFramework>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <UseWindowsForms>true</UseWindowsForms>
@@ -12,9 +12,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Emgu.CV" Version="4.9.0.5494" />
-    <PackageReference Include="Emgu.CV.Bitmap" Version="4.9.0.5494" />
-    <PackageReference Include="Emgu.CV.runtime.windows" Version="4.9.0.5494" />
+    <PackageReference Include="Emgu.CV" Version="5.1.0.6721" />
+    <PackageReference Include="Emgu.CV.Bitmap" Version="5.1.0.6721" />
+    <PackageReference Include="Emgu.CV.runtime.windows" Version="5.1.0.6721" />
   </ItemGroup>
 
   <ItemGroup>
