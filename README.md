@@ -59,36 +59,22 @@ Stills from original **Eye Tracker Form** session recordings.
 
 ## Current Windows stack
 
-The desktop eye tracker is the maintained build target. One SDK-style project multi-targets:
-
-| Target | TFM | Notes |
-|--------|-----|--------|
-| .NET Framework **4.8.1** (latest Framework line) | `net481` | Classic WinForms / VS Framework tooling |
-| .NET **8** | `net8.0-windows` | LTS modern runtime |
-| .NET **9** | `net9.0-windows` | Current modern runtime |
-
-Shared pieces:
+The desktop eye tracker is the maintained build target. It targets **.NET 11** (`net11.0-windows`) and runs on Windows only.
 
 - **WinForms** UI (`EyeTrackerForm`) + webcam via Emgu.CV `VideoCapture`
-- **Emgu.CV 4.9** (OpenCV .NET wrapper) + Haar cascade XML files in `src/EyeTracker/`
+- **Emgu.CV 5.1** (OpenCV .NET wrapper) + Haar cascade XML files in `src/EyeTracker/`
 - Detection pipeline in `Classes/` (`DetectFace`, `ItemsDetected`, `Circle`)
 
-Mobile / Google Vision / OpenCV.Binding remain as **historical** Android coursework; they are not part of the net8/net9 modernization.
+Mobile / Google Vision / OpenCV.Binding remain as **historical** Android coursework; they are not part of the .NET 11 modernization.
 
 ## Build (Windows eye tracker)
 
-On Windows, install the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) (builds net8 and net9). For the Framework target, also install the [.NET Framework 4.8.1 Developer Pack](https://dotnet.microsoft.com/download/dotnet-framework/net481).
+On Windows, install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
 
 ```bash
 dotnet restore src/EyeTracker/EyeTrackerOnWindows.csproj
 dotnet build src/EyeTracker/EyeTrackerOnWindows.csproj -c Release
-
-# Single targets
-dotnet build src/EyeTracker/EyeTrackerOnWindows.csproj -f net481 -c Release
-dotnet build src/EyeTracker/EyeTrackerOnWindows.csproj -f net8.0-windows -c Release
-dotnet build src/EyeTracker/EyeTrackerOnWindows.csproj -f net9.0-windows -c Release
-
-dotnet run --project src/EyeTracker/EyeTrackerOnWindows.csproj -f net9.0-windows
+dotnet run --project src/EyeTracker/EyeTrackerOnWindows.csproj
 ```
 
 Or open `EyeTracker.sln` in Visual Studio, set `EyeTrackerOnWindows` as startup, and run with a webcam. Mobile projects still need the Android / Xamarin workload if you rebuild those archives.
