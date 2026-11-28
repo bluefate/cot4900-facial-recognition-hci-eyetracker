@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="../Shared/HaarCascades/haarcascade_*.xml" LinkBase="." CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../HaarCascades/haarcascade_*.xml" LinkBase="." CopyToOutputDirectory="PreserveNewest" />
     <None Update="License-LGPL.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
