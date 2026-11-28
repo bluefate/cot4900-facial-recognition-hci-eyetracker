@@ -4,20 +4,17 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <RootNamespace>EyeTrackerOnWindows</RootNamespace>
+    <RootNamespace>EyeTrackerOnMac</RootNamespace>
     <AssemblyName>EyeTrackerOnMac</AssemblyName>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="../EyeTracker/Classes/Circle.cs" Link="Shared/Circle.cs" />
-    <Compile Include="../EyeTracker/Classes/DetectFace.cs" Link="Shared/DetectFace.cs" />
-    <Compile Include="../EyeTracker/Classes/ItemsDetected.cs" Link="Shared/ItemsDetected.cs" />
     <None Include="../EyeTracker/haarcascade_*.xml" LinkBase="." CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Emgu.CV" Version="5.1.0.6721" />
-    <PackageReference Include="Emgu.CV.runtime.mini.macos" Version="5.1.0.6721" />
+    <PackageReference Include="OpenCvSharp4" Version="4.14.0.20261127" />
+    <PackageReference Include="OpenCvSharp4.runtime.osx.arm64" Version="4.14.0.20261127" />
   </ItemGroup>
 </Project>
