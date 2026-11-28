@@ -38,8 +38,8 @@ namespace EyeTrackerOnWindows
 
 								double cannyThreshold = 130.0;
 								double circleAccumulatorThreshold = 10;
-								int minRadius = faceWidth;// 5;
-								int maxRadius = faceWidth + 10;// 15;
+								int minRadius = 5;
+								int maxRadius = 15;
 								double minDistince = 10.0;
 								double accccumulatorResolution = 4.0;
 
