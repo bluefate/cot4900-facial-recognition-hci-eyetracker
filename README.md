@@ -52,9 +52,6 @@ Stills from original **Eye Tracker Form** session recordings.
 |------|-------------|
 | `EyeTracker.sln` | Full solution (projects under `src/`) |
 | `src/EyeTracker/` | Primary WinForms eye tracker (`EyeTrackerOnWindows`) |
-| `src/MobileEyeTracker/` | Xamarin / OpenCV Android eye tracker (archived stack) |
-| `src/EyeTrackWithGoogleVision/` | Android Google Vision face tracker (archived stack) |
-| `src/OpenCV.Binding/` | **Third-party** OpenCV Android binding (see `THIRD_PARTY.md`) |
 | `Captures/` | Session videos, logs, and stills |
 | `submitted/orginal export submited/` | Original multipart `EyeTrackerTests.7z` submission archive |
 
@@ -68,7 +65,7 @@ The desktop eye tracker is the maintained build target. It targets **.NET 11** (
 - **Emgu.CV 5.1** (OpenCV .NET wrapper) + Haar cascade XML files in `src/EyeTracker/`
 - Detection pipeline in `Classes/` (`DetectFace`, `ItemsDetected`, `Circle`)
 
-Mobile / Google Vision / OpenCV.Binding remain as **historical** Android coursework; they are not part of the .NET 11 modernization. They are Xamarin.Android projects, which Microsoft stopped supporting in May 2024 and current Visual Studio can't open, so they are kept as source archives only and are no longer in `EyeTracker.sln`.
+The 2017 Android prototypes (`MobileEyeTracker`, `EyeTrackWithGoogleVision` and the `OpenCV.Binding` library they used) were removed in 2026. They only reached face detection, and Xamarin, which they were built with, is no longer supported. They remain in the git history before this change.
 
 ## Build (Windows eye tracker)
 
@@ -84,5 +81,4 @@ Or open `EyeTracker.sln` in Visual Studio 2026 (or any version with .NET 11 supp
 
 ## Third-party / licenses
 
-- `src/OpenCV.Binding/` — vendor OpenCV binding used by `MobileEyeTracker` only; not authored coursework. Details: [`src/OpenCV.Binding/THIRD_PARTY.md`](src/OpenCV.Binding/THIRD_PARTY.md).
 - Emgu.CV / OpenCV on Windows may be under LGPL; see `src/EyeTracker/License-LGPL.txt`.
